@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Secret For You ❤️</title>
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #fff4f6, #f7e1e9, #fffaf5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #674354;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: #fffdfb;
+      padding: 35px 25px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(130, 75, 100, 0.15);
+      text-align: center;
+      border: 1px solid #f0d6e0;
+    }
+
+    .heart {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #b05c7b;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e4bdcd;
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 15px;
+      background: #fff8fb;
+    }
+
+    input:focus {
+      border-color: #b05c7b;
+      box-shadow: 0 0 0 2px #f5e2eb;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #b05c7b;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #914763;
+    }
+
+    #error {
+      color: #c0395b;
+      margin-top: 15px;
+      display: none;
+      font-size: 14px;
+    }
+
+    #letter {
+      display: none;
+      margin-top: 25px;
+      text-align: left;
+      background: #fff5f8;
+      padding: 22px;
+      border-radius: 15px;
+      border: 1px solid #f0d6e0;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+
+    #letter h2 {
+      text-align: center;
+      color: #b05c7b;
+    }
+
+    .signature {
+      text-align: right;
+      color: #b05c7b;
+      font-style: italic;
+      margin-top: 20px;
+    }
+
+    #qrSection {
+      display: none;
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid #f0d6e0;
+    }
+
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    #qrcode img {
+      margin: auto;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #947383;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="heart">💌</div>
+
+    <h1>A Little Secret For You</h1>
+
+    <p class="subtitle">
+      Someone has left a little piece of their heart here.<br>
+      But first... you need the secret password. ❤️
+    </p>
+
+    <div id="login">
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your secret password"
+        autocomplete="off"
+      >
+
+      <button onclick="unlockLetter()">
+        Unlock My Letter ❤️
+      </button>
+
+      <p id="error"></p>
+    </div>
+
+    <div id="letter">
+      <h2>To My Husband ❤️</h2>
+
+      <p id="message"></p>
+
+      <p class="signature">
+        Forever yours,<br>
+        Your wife ❤️
+      </p>
+    </div>
+
+    <!-- QR code section for YOU to use after hosting -->
+    <div id="qrSection">
+      <h2>Our Secret QR Code 💕</h2>
+      <p class="small">
+        Scan this code to open your secret letter.
+        Print it and place it inside his gift.
+      </p>
+
+      <div id="qrcode"></div>
+
+      <button onclick="downloadQR()">
+        Download QR Code
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // ==========================
+    // CUSTOMIZE THESE 3 VALUES
+    // ==========================
+
+    const correctPassword = "ForeverUs";
+
+    const secretMessage = `
+My love,
+
+If you are reading this, then you found your way to the last little surprise I planned for you.
+
+I don't know if I can ever put everything I feel for you into words. But I wanted you to know that today isn't just the day we get married. It's the day I get to begin a thousand little tomorrows with you.
+
+I want to be your peace after a long day, your partner in every dream, your favourite person to laugh with, and the one who stands beside you through every season of life.
+
+Today, before I walk towards you, I just want you to know that I would choose you again and again, in every lifetime, in every version of our story.
+
+Now stop reading...
+
+Look ahead.
+
+Your girl is coming to you. ❤️
+`;
+
+    // ==========================
+    // PASSWORD CHECK
+    // ==========================
+
+    function unlockLetter() {
+      const enteredPassword =
+        document.getElementById("password").value;
+
+      const error = document.getElementById("error");
+
+      if (enteredPassword === correctPassword) {
+
+        error.style.display = "none";
+
+        document.getElementById("login").classList.add("hidden");
+
+        document.getElementById("message").textContent =
+          secretMessage;
+
+        document.getElementById("letter").style.display = "block";
+
+      } else {
+
+        error.style.display = "block";
+
+        error.textContent =
+          "Oops! That's not our secret password. Try again, my love. ❤️";
+
+        document.getElementById("password").value = "";
+
+      }
+    }
+
+    // Press Enter to unlock
+    document.getElementById("password").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        unlockLetter();
+      }
+    });
+
+    // ==========================
+    // GENERATE QR CODE
+    // After hosting, open ?admin=1
+    // ==========================
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("admin") === "1") {
+
+      document.getElementById("qrSection").style.display = "block";
+
+      const qrContainer = document.getElementById("qrcode");
+
+      new QRCode(qrContainer, {
+        text: window.location.origin + window.location.pathname,
+        width: 220,
+        height: 220,
+        colorDark: "#674354",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    // Download QR
+    function downloadQR() {
+      const qrImage = document.querySelector("#qrcode img");
+
+      if (!qrImage) {
+        alert("QR code is not ready yet.");
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.href = qrImage.src;
+      link.download = "MySecretLoveLetterQR.png";
+      link.click();
+    }
+  </script>
+
+</body>
+</html>
